@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelaziz Mohamed Hussein | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --hover:#162038; --border:rgba(34,211,238,.18); --primary:#22d3ee; --text:#f8fafc; --muted:#94a3b8; }
+    * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    body::before { content:""; position:fixed; top:-140px; left:50%; transform:translateX(-50%); width:700px; height:420px; background:radial-gradient(circle,rgba(34,211,238,.15) 0%,transparent 70%); pointer-events:none; z-index:-1; }
+    nav { position:sticky; top:0; z-index:99; background:rgba(7,11,20,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .nav-wrap { max-width:1080px; margin:auto; padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-size:1.35rem; font-weight:800; color:var(--text); text-decoration:none; }
+    .logo span { color:var(--primary); }
+    .nav-links { display:flex; gap:1.5rem; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; }
+    .nav-links a:hover { color:var(--primary); }
+    .container { max-width:1080px; margin:auto; padding:0 1.5rem; }
+    section { padding:4.5rem 0; }
+    .tag-top { display:block; font-size:.75rem; font-weight:800; letter-spacing:1.8px; color:var(--primary); margin-bottom:.4rem; }
+    h2.title { font-size:2rem; font-weight:800; margin-bottom:2rem; }
+    .hero { padding:6rem 0 4.5rem; text-align:center; }
+    .badge { display:inline-block; padding:.35rem 1rem; border-radius:99px; background:rgba(34,211,238,.1); border:1px solid var(--border); color:var(--primary); font-size:.78rem; font-weight:700; letter-spacing:1.4px; margin-bottom:1.2rem; }
+    .hero h1 { font-size:clamp(2.3rem,5.5vw,3.8rem); font-weight:800; background:linear-gradient(135deg,#fff 30%,#22d3ee 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:.6rem; }
+    .hero h3 { color:var(--primary); font-size:1.25rem; margin-bottom:1rem; }
+    .hero p { max-width:640px; margin:0 auto 1rem; color:var(--muted); }
+    .quote { font-style:italic; color:#cbd5e1; font-size:.92rem; margin-bottom:2rem; }
+    .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; }
+    .btn { padding:.75rem 1.4rem; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; transition:.2s; cursor:pointer; border:none; }
+    .btn-primary { background:linear-gradient(135deg,#22d3ee,#0891b2); color:#04101d; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(34,211,238,.3); }
+    .btn-outline { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .btn-outline:hover { border-color:var(--primary); transform:translateY(-2px); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.3rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; transition:.25s; }
+    .card:hover { transform:translateY(-4px); border-color:var(--primary); background:var(--hover); }
+    .num { font-size:.82rem; font-weight:800; color:var(--primary); display:block; margin-bottom:.35rem; }
+    .stat-num { font-size:2.1rem; font-weight:800; color:var(--primary); }
+    .card h3 { font-size:1.22rem; margin-bottom:.5rem; }
+    .card p { color:var(--muted); font-size:.93rem; margin-bottom:1rem; }
+    .pills { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .pill { padding:.3rem .75rem; border-radius:8px; background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.22); color:#cffafe; font-size:.8rem; font-weight:600; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; }
+    .c-link { display:block; padding:1.1rem; border-radius:12px; background:var(--card); border:1px solid var(--border); text-decoration:none; color:var(--text); margin-bottom:.9rem; }
+    .c-link:hover { border-color:var(--primary); }
+    .c-link small { display:block; color:var(--primary); font-weight:700; font-size:.75rem; }
+    input, textarea { width:100%; padding:.75rem .95rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:inherit; margin:.35rem 0 1rem; }
+    input:focus, textarea:focus { outline:none; border-color:var(--primary); }
+    footer { border-top:1px solid var(--border); padding:2rem 0; text-align:center; color:var(--muted); font-size:.88rem; }
+    footer a { color:var(--primary); text-decoration:none; font-weight:700; }
+    @media(max-width:768px){ .nav-links{display:none;} .contact-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrap">
+      <a href="#home" class="logo">AM<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#goal">Goal</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="home" class="hero container">
+    <span class="badge">PERSONAL PORTFOLIO</span>
+    <h1>Abdelaziz Mohamed Hussein</h1>
+    <h3>FCIT Student | Cisco Certified Networking</h3>
+    <p>Dedicated to building reliable software, configuring secure computer networks, and solving real-world technical challenges. Driven by curiosity, discipline, and continuous growth.</p>
+    <div class="quote">"Great engineering starts with strong fundamentals and relentless curiosity."</div>
+    <div class="btns">
+      <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/abdelaziz-mohamed-7a668b454/" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </header>
+
+  <section id="about" class="container">
+    <span class="tag-top">INTRODUCTION</span>
+    <h2 class="title">About Me</h2>
+    <div class="card">
+      <p style="color:#e2e8f0; margin-bottom:1.5rem;">I am <strong>Abdelaziz Mohamed Hussein</strong>, pursuing a degree in Computer Science and Information Technology at <strong>Innovation University (FCIT)</strong>. My academic and practical work centers on structured programming, network architecture, digital logic systems, and modern web technologies, backed by a <strong>Cisco Networking Certification</strong>.</p>
+      <div class="grid" style="text-align:center;">
+        <div><div class="stat-num">02+</div><strong>Core Projects</strong></div>
+        <div><div class="stat-num">Cisco</div><strong>Networking Certified</strong></div>
+        <div><div class="stat-num">06+</div><strong>Tech Competencies</strong></div>
+        <div><div class="stat-num">FCIT</div><strong>Innovation University</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="container">
+    <span class="tag-top">CAPABILITIES</span>
+    <h2 class="title">Skills &amp; Interests</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Core Technologies</h3>
+        <p>Languages, networking protocols, and foundational computing tools I work with.</p>
+        <div class="pills">
+          <span class="pill">C++</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Computer Networks</span><span class="pill">Digital Logic</span><span class="pill">Git &amp; GitHub</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Analytical &amp; Soft Skills</h3>
+        <p>Interpersonal and analytical capabilities that drive collaborative success.</p>
+        <div class="pills">
+          <span class="pill">Analytical Thinking</span><span class="pill">Collaboration</span><span class="pill">Adaptability</span><span class="pill">Effective Communication</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Focus Domains</h3>
+        <p>Emerging and foundational fields I am actively exploring and building in.</p>
+        <div class="pills">
+          <span class="pill">Software Development</span><span class="pill">Enterprise Networking</span><span class="pill">Frontend Web</span><span class="pill">Artificial Intelligence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <span class="tag-top">SELECTED WORK</span>
+    <h2 class="title">Featured Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="num">PROJECT 01</span>
+        <h3>Modular C++ Problem-Solving Toolkit</h3>
+        <p>A collection of structured C++ programs implementing algorithms, array manipulation, and clean modular architecture for efficient problem solving.</p>
+        <div class="pills"><span class="pill">C++</span><span class="pill">Algorithms</span><span class="pill">Clean Code</span></div>
+      </div>
+      <div class="card">
+        <span class="num">PROJECT 02</span>
+        <h3>Combinational Logic &amp; Number Systems Lab</h3>
+        <p>Design and simplification of Boolean expressions, logic gate circuits, and base conversions across binary, octal, and hexadecimal systems.</p>
+        <div class="pills"><span class="pill">Digital Design</span><span class="pill">Boolean Logic</span><span class="pill">Number Systems</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goal" class="container">
+    <span class="tag-top">FUTURE OUTLOOK</span>
+    <h2 class="title">Career Goal</h2>
+    <div class="card">
+      <span class="num">ASPIRATION</span>
+      <h3>Software Developer &amp; Network Specialist</h3>
+      <p style="margin:0;">Combining deep knowledge of network infrastructure with modern software engineering to build resilient, efficient, and user-focused digital systems.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <span class="tag-top">REACH OUT</span>
+    <h2 class="title">Contact Me</h2>
+    <div class="contact-grid">
+      <div>
+        <a href="mailto:abdelazizmohamed12345788@gmail.com" class="c-link"><small>EMAIL</small><strong>abdelazizmohamed12345788@gmail.com ↗</strong></a>
+        <a href="https://www.linkedin.com/in/abdelaziz-mohamed-7a668b454/" target="_blank" class="c-link"><small>LINKEDIN</small><strong>Abdelaziz Mohamed Hussein ↗</strong></a>
+        <a href="tel:+201037211448" class="c-link"><small>PHONE</small><strong>01037211448 ↗</strong></a>
+        <a href="https://wa.me/201069430671" target="_blank" class="c-link"><small>WHATSAPP</small><strong>Chat on WhatsApp ↗</strong></a>
+      </div>
+      <div class="card">
+        <h3>Send Me a Message</h3>
+        <form onsubmit="event.preventDefault(); window.location.href='mailto:abdelazizmohamed12345788@gmail.com?subject='+encodeURIComponent(this.sub.value+' - '+this.uname.value)+'&body='+encodeURIComponent(this.msg.value);">
+          <input name="uname" placeholder="Your Name" required />
+          <input name="sub" placeholder="Subject" required />
+          <textarea name="msg" rows="3" placeholder="Write your message here..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message ↗</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Abdelaziz Mohamed Hussein. All Rights Reserved. • <a href="#home">Back to Top ↑</a></p>
+  </footer>
+</body>
+</html>
