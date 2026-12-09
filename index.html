@@ -1,186 +1,1115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abdelaziz Mohamed Hussein | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>Abdelaziz Mohamed Hussein | CS &amp; Network Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    :root { --bg:#070b14; --card:#0f172a; --hover:#162038; --border:rgba(34,211,238,.18); --primary:#22d3ee; --text:#f8fafc; --muted:#94a3b8; }
-    * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
-    body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    body::before { content:""; position:fixed; top:-140px; left:50%; transform:translateX(-50%); width:700px; height:420px; background:radial-gradient(circle,rgba(34,211,238,.15) 0%,transparent 70%); pointer-events:none; z-index:-1; }
-    nav { position:sticky; top:0; z-index:99; background:rgba(7,11,20,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-    .nav-wrap { max-width:1080px; margin:auto; padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-size:1.35rem; font-weight:800; color:var(--text); text-decoration:none; }
-    .logo span { color:var(--primary); }
-    .nav-links { display:flex; gap:1.5rem; list-style:none; }
-    .nav-links a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; }
-    .nav-links a:hover { color:var(--primary); }
-    .container { max-width:1080px; margin:auto; padding:0 1.5rem; }
-    section { padding:4.5rem 0; }
-    .tag-top { display:block; font-size:.75rem; font-weight:800; letter-spacing:1.8px; color:var(--primary); margin-bottom:.4rem; }
-    h2.title { font-size:2rem; font-weight:800; margin-bottom:2rem; }
-    .hero { padding:6rem 0 4.5rem; text-align:center; }
-    .badge { display:inline-block; padding:.35rem 1rem; border-radius:99px; background:rgba(34,211,238,.1); border:1px solid var(--border); color:var(--primary); font-size:.78rem; font-weight:700; letter-spacing:1.4px; margin-bottom:1.2rem; }
-    .hero h1 { font-size:clamp(2.3rem,5.5vw,3.8rem); font-weight:800; background:linear-gradient(135deg,#fff 30%,#22d3ee 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:.6rem; }
-    .hero h3 { color:var(--primary); font-size:1.25rem; margin-bottom:1rem; }
-    .hero p { max-width:640px; margin:0 auto 1rem; color:var(--muted); }
-    .quote { font-style:italic; color:#cbd5e1; font-size:.92rem; margin-bottom:2rem; }
-    .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem; }
-    .btn { padding:.75rem 1.4rem; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; transition:.2s; cursor:pointer; border:none; }
-    .btn-primary { background:linear-gradient(135deg,#22d3ee,#0891b2); color:#04101d; }
-    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(34,211,238,.3); }
-    .btn-outline { background:var(--card); color:var(--text); border:1px solid var(--border); }
-    .btn-outline:hover { border-color:var(--primary); transform:translateY(-2px); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.3rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; transition:.25s; }
-    .card:hover { transform:translateY(-4px); border-color:var(--primary); background:var(--hover); }
-    .num { font-size:.82rem; font-weight:800; color:var(--primary); display:block; margin-bottom:.35rem; }
-    .stat-num { font-size:2.1rem; font-weight:800; color:var(--primary); }
-    .card h3 { font-size:1.22rem; margin-bottom:.5rem; }
-    .card p { color:var(--muted); font-size:.93rem; margin-bottom:1rem; }
-    .pills { display:flex; flex-wrap:wrap; gap:.45rem; }
-    .pill { padding:.3rem .75rem; border-radius:8px; background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.22); color:#cffafe; font-size:.8rem; font-weight:600; }
-    .contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; }
-    .c-link { display:block; padding:1.1rem; border-radius:12px; background:var(--card); border:1px solid var(--border); text-decoration:none; color:var(--text); margin-bottom:.9rem; }
-    .c-link:hover { border-color:var(--primary); }
-    .c-link small { display:block; color:var(--primary); font-weight:700; font-size:.75rem; }
-    input, textarea { width:100%; padding:.75rem .95rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:inherit; margin:.35rem 0 1rem; }
-    input:focus, textarea:focus { outline:none; border-color:var(--primary); }
-    footer { border-top:1px solid var(--border); padding:2rem 0; text-align:center; color:var(--muted); font-size:.88rem; }
-    footer a { color:var(--primary); text-decoration:none; font-weight:700; }
-    @media(max-width:768px){ .nav-links{display:none;} .contact-grid{grid-template-columns:1fr;} }
+    :root {
+      --bg: #040811;
+      --bg-soft: #0a1120;
+      --card: rgba(14, 23, 42, 0.82);
+      --card-solid: #0e172a;
+      --border: rgba(34, 211, 238, 0.22);
+      --primary: #06b6d4;
+      --secondary: #10b981;
+      --gold: #f59e0b;
+      --cyan: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --nav: rgba(4, 8, 17, 0.88);
+      --glow: rgba(34, 211, 238, 0.18);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --bg-soft: #e2e8f0;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --border: rgba(6, 182, 212, 0.25);
+      --primary: #0891b2;
+      --secondary: #059669;
+      --gold: #d97706;
+      --cyan: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --nav: rgba(255, 255, 255, 0.92);
+      --glow: rgba(6, 182, 212, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+
+    /* Interactive Network Canvas */
+    #netCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Scroll Progress Bar */
+    #scrollBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--gold));
+      z-index: 999;
+      transition: width .1s linear;
+    }
+
+    /* Glass Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding: .85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .8rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-logo {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #031018;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: .42rem .68rem;
+      border-radius: 10px;
+      font-size: .92rem;
+      box-shadow: 0 4px 14px var(--glow);
+    }
+    .brand-txt strong { display: block; font-size: .96rem; line-height: 1.15; }
+    .brand-txt small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .74rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 1.15rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .84rem;
+      font-weight: 600;
+      padding: .3rem .1rem;
+      border-bottom: 2px solid transparent;
+      transition: .2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+    }
+    .nav-tools { display: flex; align-items: center; gap: .45rem; }
+    .tool-btn {
+      padding: .44rem .82rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      transition: .2s;
+    }
+    .tool-btn.pdf {
+      background: linear-gradient(135deg, rgba(6, 182, 212, .16), rgba(16, 185, 129, .16));
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .tool-btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+
+    .container { max-width: 1140px; margin: auto; padding: 0 1.25rem; }
+    section { padding: 3.8rem 0; }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: .35rem;
+    }
+    .sec-title { font-size: 1.88rem; font-weight: 800; margin-bottom: 1.8rem; }
+
+    /* LTR Isolation for Phone Numbers */
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .3px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 3.6rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1.22fr 0.98fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .top-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-bottom: 1rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .48rem;
+      padding: .38rem .9rem;
+      border-radius: 99px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      backdrop-filter: blur(8px);
+    }
+    .chip.id-chip {
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 10px var(--secondary);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .45; transform: scale(1.3); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: .5rem;
+      background: linear-gradient(135deg, var(--text) 35%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .type-line {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 1.9rem;
+      margin-bottom: .9rem;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--cyan);
+      animation: blink .85s infinite;
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: .96rem;
+      margin-bottom: 1.25rem;
+      max-width: 600px;
+    }
+    .motto-box {
+      border-inline-start: 3px solid var(--cyan);
+      padding: .55rem 1rem;
+      background: var(--card);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      font-size: .87rem;
+      color: var(--muted);
+      margin-bottom: 1.55rem;
+      max-width: 570px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+    .btn {
+      padding: .75rem 1.3rem;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: .88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: .22s;
+      backdrop-filter: blur(8px);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #031018;
+      border: none;
+      box-shadow: 0 8px 24px var(--glow);
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
+
+    /* Hero Right: Avatar + CLI Terminal Card */
+    .cyber-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.55rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .cyber-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--gold));
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--secondary), var(--gold));
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px var(--glow);
+    }
+    .avatar-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .cli-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: .9rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 1.1rem;
+    }
+    .cli-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: .6rem;
+    }
+    .cli-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .cli-line { color: var(--muted); margin-bottom: .25rem; }
+    .cli-line b { color: var(--cyan); font-weight: 600; }
+    .cli-line em { color: var(--gold); font-style: normal; }
+    .cli-line strong { color: var(--secondary); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .6rem;
+      text-align: center;
+    }
+    .kpi {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: .65rem .4rem;
+    }
+    .kpi strong { display: block; font-size: 1.12rem; color: var(--cyan); }
+    .kpi small { font-size: .72rem; color: var(--muted); }
+
+    /* Cisco Certificate Showcase */
+    .cert-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.7rem;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1.9rem;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 38px rgba(2, 6, 23, 0.28);
+    }
+    .cert-img-wrap {
+      position: relative;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: .65rem;
+      cursor: zoom-in;
+      overflow: hidden;
+      transition: .25s;
+    }
+    .cert-img-wrap:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .cert-img-wrap img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .zoom-tag {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(4, 8, 17, 0.85);
+      color: #fff;
+      padding: .36rem .75rem;
+      border-radius: 8px;
+      font-size: .74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: .38rem;
+      backdrop-filter: blur(6px);
+    }
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .34rem .85rem;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--secondary);
+      font-size: .75rem;
+      font-weight: 800;
+      margin-bottom: .75rem;
+    }
+    .cert-info h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: .5rem; }
+    .cert-info p { color: var(--muted); font-size: .92rem; margin-bottom: 1.15rem; }
+    .meta-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .65rem;
+      margin-bottom: 1.1rem;
+    }
+    .m-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: .62rem .85rem;
+    }
+    .m-box small { display: block; font-size: .7rem; color: var(--muted); font-weight: 700; }
+    .m-box strong { font-size: .85rem; display: block; margin-top: .12rem; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1.15rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: .24s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .card h3 { font-size: 1.1rem; margin-bottom: .45rem; }
+    .card p { color: var(--muted); font-size: .89rem; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .95rem; }
+    .pill {
+      padding: .32rem .75rem;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      color: var(--cyan);
+      font-size: .77rem;
+      font-weight: 700;
+    }
+    .pill.gold {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--gold);
+    }
+
+    /* Filter Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.45rem; }
+    .tab {
+      padding: .48rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #031018;
+      border-color: transparent;
+    }
+
+    .c-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .65rem;
+      font-size: .75rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .badge-sm {
+      padding: .22rem .65rem;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      font-size: .72rem;
+    }
+    .btn-row { display: flex; gap: .55rem; margin-top: 1rem; flex-wrap: wrap; }
+    .s-btn {
+      padding: .45rem .82rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: .78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .38rem;
+      transition: .2s;
+    }
+    .s-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Contact Form */
+    input, textarea {
+      width: 100%;
+      padding: .82rem 1rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      margin: .35rem 0 .95rem;
+      transition: .2s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+
+    /* Modal Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 940px;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid var(--cyan);
+    }
+
+    /* Floating Toast & Top Btn */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #031018;
+      padding: .68rem 1.2rem;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: .85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+    }
+    #toast.show { opacity: 1; transform: translateY(-4px); }
+
+    #topBtn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--cyan);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      transition: .2s;
+    }
+    #topBtn:hover { border-color: var(--cyan); transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 1.2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 880px) {
+      .hero, .cert-panel { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 480px) {
+      .meta-2x2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      #netCanvas, #scrollBar, nav, .hero-btns, .tabs, .btn-row, .zoom-tag, #contact, #toast, #topBtn, .modal { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card, .cyber-card, .cert-panel, .kpi, .m-box, .cli-box { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
   </style>
 </head>
 <body>
+  <div id="scrollBar"></div>
+  <canvas id="netCanvas"></canvas>
+
   <nav>
     <div class="nav-wrap">
-      <a href="#home" class="logo">AM<span>.</span></a>
+      <a href="#home" class="brand">
+        <span class="brand-logo">&lt;AM/&gt;</span>
+        <div class="brand-txt">
+          <strong>Abdelaziz Mohamed</strong>
+          <small>ID: 26030060</small>
+        </div>
+      </a>
       <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#goal">Goal</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+        <li><a href="#certificate" data-en="Cisco Certificate" data-ar="شهادة سيسكو">Cisco Certificate</a></li>
+        <li><a href="#about" data-en="About & Goal" data-ar="نبذة وهدفي">About &amp; Goal</a></li>
+        <li><a href="#skills" data-en="Skills & Stack" data-ar="مهاراتي">Skills &amp; Stack</a></li>
+        <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+        <li><a href="#accounts" data-en="Accounts" data-ar="حساباتي">Accounts</a></li>
+        <li><a href="#contact" data-en="Contact" data-ar="تواصل معي">Contact</a></li>
       </ul>
+      <div class="nav-tools">
+        <button class="tool-btn pdf" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+        <button class="tool-btn" id="langBtn" onclick="toggleLang()">عربي</button>
+        <button class="tool-btn" id="themeBtn" onclick="toggleTheme()"><i class="fa-solid fa-sun"></i></button>
+      </div>
     </div>
   </nav>
 
-  <header id="home" class="hero container">
-    <span class="badge">PERSONAL PORTFOLIO</span>
-    <h1>Abdelaziz Mohamed Hussein</h1>
-    <h3>FCIT Student | Cisco Certified Networking</h3>
-    <p>Dedicated to building reliable software, configuring secure computer networks, and solving real-world technical challenges. Driven by curiosity, discipline, and continuous growth.</p>
-    <div class="quote">"Great engineering starts with strong fundamentals and relentless curiosity."</div>
-    <div class="btns">
-      <a href="#projects" class="btn btn-primary">View My Projects</a>
-      <a href="#contact" class="btn btn-outline">Get In Touch</a>
-      <a href="https://www.linkedin.com/in/abdelaziz-mohamed-7a668b454/" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
-      <a href="https://github.com/abdelaziz277" target="_blank" class="btn btn-outline">GitHub ↗</a>
-    </div>
-  </header>
-
-  <section id="about" class="container">
-    <span class="tag-top">INTRODUCTION</span>
-    <h2 class="title">About Me</h2>
-    <div class="card">
-      <p style="color:#e2e8f0; margin-bottom:1.5rem;">I am <strong>Abdelaziz Mohamed Hussein</strong>, pursuing a degree in Computer Science and Information Technology at <strong>Innovation University (FCIT)</strong>. My academic and practical work centers on structured programming, network architecture, digital logic systems, and modern web technologies, backed by a <strong>Cisco Networking Certification</strong>.</p>
-      <div class="grid" style="text-align:center;">
-        <div><div class="stat-num">02+</div><strong>Core Projects</strong></div>
-        <div><div class="stat-num">Cisco</div><strong>Networking Certified</strong></div>
-        <div><div class="stat-num">06+</div><strong>Tech Competencies</strong></div>
-        <div><div class="stat-num">FCIT</div><strong>Innovation University</strong></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="container">
-    <span class="tag-top">CAPABILITIES</span>
-    <h2 class="title">Skills &amp; Interests</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="num">01</span>
-        <h3>Core Technologies</h3>
-        <p>Languages, networking protocols, and foundational computing tools I work with.</p>
-        <div class="pills">
-          <span class="pill">C++</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Computer Networks</span><span class="pill">Digital Logic</span><span class="pill">Git &amp; GitHub</span>
-        </div>
-      </div>
-      <div class="card">
-        <span class="num">02</span>
-        <h3>Analytical &amp; Soft Skills</h3>
-        <p>Interpersonal and analytical capabilities that drive collaborative success.</p>
-        <div class="pills">
-          <span class="pill">Analytical Thinking</span><span class="pill">Collaboration</span><span class="pill">Adaptability</span><span class="pill">Effective Communication</span>
-        </div>
-      </div>
-      <div class="card">
-        <span class="num">03</span>
-        <h3>Focus Domains</h3>
-        <p>Emerging and foundational fields I am actively exploring and building in.</p>
-        <div class="pills">
-          <span class="pill">Software Development</span><span class="pill">Enterprise Networking</span><span class="pill">Frontend Web</span><span class="pill">Artificial Intelligence</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="container">
-    <span class="tag-top">SELECTED WORK</span>
-    <h2 class="title">Featured Projects</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="num">PROJECT 01</span>
-        <h3>Modular C++ Problem-Solving Toolkit</h3>
-        <p>A collection of structured C++ programs implementing algorithms, array manipulation, and clean modular architecture for efficient problem solving.</p>
-        <div class="pills"><span class="pill">C++</span><span class="pill">Algorithms</span><span class="pill">Clean Code</span></div>
-      </div>
-      <div class="card">
-        <span class="num">PROJECT 02</span>
-        <h3>Combinational Logic &amp; Number Systems Lab</h3>
-        <p>Design and simplification of Boolean expressions, logic gate circuits, and base conversions across binary, octal, and hexadecimal systems.</p>
-        <div class="pills"><span class="pill">Digital Design</span><span class="pill">Boolean Logic</span><span class="pill">Number Systems</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="goal" class="container">
-    <span class="tag-top">FUTURE OUTLOOK</span>
-    <h2 class="title">Career Goal</h2>
-    <div class="card">
-      <span class="num">ASPIRATION</span>
-      <h3>Software Developer &amp; Network Specialist</h3>
-      <p style="margin:0;">Combining deep knowledge of network infrastructure with modern software engineering to build resilient, efficient, and user-focused digital systems.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="container">
-    <span class="tag-top">REACH OUT</span>
-    <h2 class="title">Contact Me</h2>
-    <div class="contact-grid">
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
       <div>
-        <a href="mailto:abdelazizmohamed12345788@gmail.com" class="c-link"><small>EMAIL</small><strong>abdelazizmohamed12345788@gmail.com ↗</strong></a>
-        <a href="https://www.linkedin.com/in/abdelaziz-mohamed-7a668b454/" target="_blank" class="c-link"><small>LINKEDIN</small><strong>Abdelaziz Mohamed Hussein ↗</strong></a>
-        <a href="https://github.com/abdelaziz277" target="_blank" class="c-link"><small>GITHUB</small><strong>abdelaziz277 ↗</strong></a>
-        <a href="tel:+201037211448" class="c-link"><small>PHONE</small><strong>01037211448 ↗</strong></a>
-        <a href="https://wa.me/201069430671" target="_blank" class="c-link"><small>WHATSAPP</small><strong>Chat on WhatsApp ↗</strong></a>
+        <div class="top-chips">
+          <span class="chip"><span class="pulse-dot"></span> <span data-en="Innovation University • FCIT" data-ar="جامعة الابتكار • كلية الحاسبات">Innovation University • FCIT</span></span>
+          <span class="chip id-chip" onclick="copyTxt('26030060')" title="Click to copy Student ID"><i class="fa-solid fa-id-card"></i> ID: <span class="ltr-num">26030060</span></span>
+        </div>
+
+        <h1 data-en="Abdelaziz Mohamed Hussein" data-ar="عبد العزيز محمد حسين">Abdelaziz Mohamed Hussein</h1>
+
+        <div class="type-line">
+          <i class="fa-solid fa-terminal" style="font-size:.95rem;color:var(--cyan);"></i>
+          <span id="typeText"></span><span class="cursor"></span>
+        </div>
+
+        <p class="hero-desc" data-en="Dedicated to building reliable software, configuring secure computer networks, mastering computer hardware fundamentals, and solving real-world technical challenges with discipline and continuous growth." data-ar="مهتم ببناء برمجيات موثوقة، إعداد وتأمين شبكات الحاسب، إتقان أساسيات الهاردوير، وحل المشكلات التقنية بأسلوب هندسي منظم وتطور مستمر.">Dedicated to building reliable software, configuring secure computer networks, mastering computer hardware fundamentals, and solving real-world technical challenges with discipline and continuous growth.</p>
+
+        <div class="motto-box" data-en='"Great engineering starts with strong fundamentals and relentless curiosity."' data-ar='"الهندسة العظيمة تبدأ بأساسيات قوية وفضول لا يتوقف."'>"Great engineering starts with strong fundamentals and relentless curiosity."</div>
+
+        <div class="hero-btns">
+          <a href="#certificate" class="btn primary"><i class="fa-solid fa-award"></i> <span data-en="Cisco Certificate" data-ar="شهادة سيسكو">Cisco Certificate</span></a>
+          <a href="https://github.com/abdelaziz277" target="_blank" class="btn"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/abdelaziz-mohamed-7a668b454/" target="_blank" class="btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a href="https://wa.me/201069430671" target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Send Me a Message</h3>
-        <form onsubmit="event.preventDefault(); window.location.href='mailto:abdelazizmohamed12345788@gmail.com?subject='+encodeURIComponent(this.sub.value+' - '+this.uname.value)+'&body='+encodeURIComponent(this.msg.value);">
-          <input name="uname" placeholder="Your Name" required />
-          <input name="sub" placeholder="Subject" required />
-          <textarea name="msg" rows="3" placeholder="Write your message here..." required></textarea>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message ↗</button>
+
+      <!-- Right Cyber Profile Card -->
+      <div class="cyber-card">
+        <div class="profile-head">
+          <div class="avatar-ring">
+            <div class="avatar-box">
+              <img src="avatar.jpg" alt="Abdelaziz Mohamed Hussein" onerror="this.style.display='none';document.getElementById('amFallback').style.display='flex';">
+              <span id="amFallback" style="display:none;align-items:center;justify-content:center;width:100%;height:100%;">AM</span>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:1.12rem;margin-bottom:.15rem;">Abdelaziz Mohamed</h3>
+            <div style="color:var(--cyan);font-size:.82rem;font-weight:700;">@abdelaziz277</div>
+            <div style="color:var(--gold);font-size:.76rem;font-weight:700;margin-top:.2rem;">FCIT Freshman • Level 1</div>
+          </div>
+        </div>
+
+        <div class="cli-box">
+          <div class="cli-dots">
+            <span style="background:#ef4444;"></span>
+            <span style="background:#f59e0b;"></span>
+            <span style="background:#10b981;"></span>
+          </div>
+          <div class="cli-line"><b>abdelaziz@fcit</b>:~$ cat profile.json</div>
+          <div class="cli-line">{</div>
+          <div class="cli-line">&nbsp;&nbsp;"student_id": <em>"26030060"</em>,</div>
+          <div class="cli-line">&nbsp;&nbsp;"university": <strong>"Innovation University"</strong>,</div>
+          <div class="cli-line">&nbsp;&nbsp;"cisco_cert": <em>"Hardware Basics"</em>,</div>
+          <div class="cli-line">&nbsp;&nbsp;"stack": [<strong>"C++"</strong>, <strong>"Networks"</strong>, <strong>"Web"</strong>]</div>
+          <div class="cli-line">}</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><strong>26030060</strong><small data-en="Student ID" data-ar="الكود الجامعي">Student ID</small></div>
+          <div class="kpi"><strong>Cisco</strong><small data-en="Certified" data-ar="معتمد">Certified</small></div>
+          <div class="kpi"><strong>06+</strong><small data-en="Core Skills" data-ar="مهارات أساسية">Core Skills</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cisco Certificate Section -->
+    <section id="certificate">
+      <span class="sec-kicker"><i class="fa-solid fa-shield-halved"></i> <span data-en="VERIFIED CREDENTIAL" data-ar="شهادة معتمدة">VERIFIED CREDENTIAL</span></span>
+      <h2 class="sec-title" data-en="Cisco Networking Academy Certification" data-ar="شهادة أكاديمية سيسكو للشبكات">Cisco Networking Academy Certification</h2>
+
+      <div class="cert-panel">
+        <div class="cert-img-wrap" onclick="openModal()" title="Click to enlarge certificate">
+          <img src="cisco-cert.jpg" alt="Cisco Computer Hardware Basics Certificate - Abdelaziz Mohamed Hussein">
+          <span class="zoom-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> <span data-en="Click to Enlarge" data-ar="اضغط للتكبير">Click to Enlarge</span></span>
+        </div>
+
+        <div class="cert-info">
+          <span class="verified-pill"><i class="fa-solid fa-circle-check"></i> CISCO NETWORKING ACADEMY</span>
+          <h3 data-en="Computer Hardware Basics" data-ar="أساسيات مكونات الحاسب (Computer Hardware Basics)">Computer Hardware Basics</h3>
+          <p data-en="Successfully completed the official Cisco Networking Academy program offered by Innovation University. Mastered internal PC architecture, component assembly, system diagnostics, preventive maintenance, and hardware troubleshooting." data-ar="أتممت بنجاح برنامج أكاديمية سيسكو للشبكات المعتمد والمقدّم من جامعة الابتكار. شمل الكورس بنية مكونات الحاسب الداخلية، تجميع الأجهزة، تشخيص الأعطال، الصيانة الوقائية، وحل مشكلات الهاردوير باحترافية.">Successfully completed the official Cisco Networking Academy program offered by Innovation University. Mastered internal PC architecture, component assembly, system diagnostics, preventive maintenance, and hardware troubleshooting.</p>
+
+          <div class="meta-2x2">
+            <div class="m-box">
+              <small data-en="OFFERED BY" data-ar="الجهة المانحة">OFFERED BY</small>
+              <strong>Innovation University</strong>
+            </div>
+            <div class="m-box">
+              <small data-en="INSTRUCTOR" data-ar="المحاضر">INSTRUCTOR</small>
+              <strong>Dr. Eng. Ahmed Salama</strong>
+            </div>
+            <div class="m-box">
+              <small data-en="COMPLETION DATE" data-ar="تاريخ الإتمام">COMPLETION DATE</small>
+              <strong class="ltr-num">05 Dec 2026</strong>
+            </div>
+            <div class="m-box">
+              <small data-en="CERTIFICATE ID" data-ar="رقم الشهادة">CERTIFICATE ID</small>
+              <strong class="ltr-num" style="font-size:.74rem;color:var(--cyan);">da862ad5-aa44...5f9225</strong>
+            </div>
+          </div>
+
+          <div class="pills" style="margin-bottom:1.15rem;margin-top:0;">
+            <span class="pill">PC Architecture</span>
+            <span class="pill">Hardware Assembly</span>
+            <span class="pill">Troubleshooting</span>
+            <span class="pill gold">Cisco Verified</span>
+          </div>
+
+          <div class="btn-row" style="margin-top:0;">
+            <button class="s-btn" onclick="openModal()"><i class="fa-solid fa-expand"></i> <span data-en="Full Screen View" data-ar="عرض ملء الشاشة">Full Screen View</span></button>
+            <button class="s-btn" onclick="copyTxt('da862ad5-aa44-44cd-84f5-63d9aa5f9225')"><i class="fa-regular fa-copy"></i> <span data-en="Copy Cert ID" data-ar="نسخ رقم الشهادة">Copy Cert ID</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Career Goal -->
+    <section id="about">
+      <span class="sec-kicker"><i class="fa-solid fa-compass"></i> <span data-en="INTRODUCTION & VISION" data-ar="نبذة ورؤية">INTRODUCTION &amp; VISION</span></span>
+      <h2 class="sec-title" data-en="About Me & Career Goal" data-ar="من أنا وهدفي المهني">About Me &amp; Career Goal</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fa-solid fa-user-astronaut" style="color:var(--cyan);"></i> <span data-en="Academic & Technical Identity" data-ar="الهوية الأكاديمية والتقنية">Academic &amp; Technical Identity</span></h3>
+          <p style="margin-top:.65rem;" data-en="I am Abdelaziz Mohamed Hussein (ID: 26030060), pursuing a degree in Computer Science and Information Technology at Innovation University (FCIT). My academic and practical work centers on structured programming, network architecture, computer hardware, digital logic systems, and modern web technologies." data-ar="أنا عبد العزيز محمد حسين (كود جامعي: 26030060)، أدرس علوم الحاسب وتكنولوجيا المعلومات بجامعة الابتكار (FCIT). يتركز عملي الأكاديمي والعملي على البرمجة المهيكلة، هندسة الشبكات، أساسيات الهاردوير، الأنظمة المنطقية الرقمية، وتطوير الويب.">I am Abdelaziz Mohamed Hussein (ID: 26030060), pursuing a degree in Computer Science and Information Technology at Innovation University (FCIT). My academic and practical work centers on structured programming, network architecture, computer hardware, digital logic systems, and modern web technologies.</p>
+          <div class="pills">
+            <span class="pill">ID: 26030060</span>
+            <span class="pill gold">Cisco Certified</span>
+            <span class="pill">FCIT Student</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-bullseye" style="color:var(--gold);"></i> <span data-en="Career Goal: Software Developer & Network Specialist" data-ar="هدفي المهني: مطور برمجيات ومتخصص شبكات">Career Goal: Software Developer &amp; Network Specialist</span></h3>
+          <p style="margin-top:.65rem;" data-en="Combining deep knowledge of network infrastructure and hardware architecture with modern software engineering to build resilient, efficient, and user-focused digital systems." data-ar="الجمع بين المعرفة العميقة بالبنية التحتية للشبكات والهاردوير وهندسة البرمجيات الحديثة لبناء أنظمة رقمية قوية وفعالة تركز على تجربة المستخدم.">Combining deep knowledge of network infrastructure and hardware architecture with modern software engineering to build resilient, efficient, and user-focused digital systems.</p>
+          <div class="pills">
+            <span class="pill gold">Enterprise Networking</span>
+            <span class="pill">Software Development</span>
+            <span class="pill">Artificial Intelligence</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Filterable Skills -->
+    <section id="skills">
+      <span class="sec-kicker"><i class="fa-solid fa-layer-group"></i> <span data-en="CAPABILITIES" data-ar="القدرات والمهارات">CAPABILITIES</span></span>
+      <h2 class="sec-title" data-en="Skills & Technical Interests" data-ar="المهارات والاهتمامات التقنية">Skills &amp; Technical Interests</h2>
+      <div class="tabs">
+        <button class="tab active" onclick="filterSkills('all', this)">All</button>
+        <button class="tab" onclick="filterSkills('core', this)">Core Technologies</button>
+        <button class="tab" onclick="filterSkills('hw', this)">Networks &amp; Hardware</button>
+        <button class="tab" onclick="filterSkills('soft', this)">Soft &amp; Focus Domains</button>
+      </div>
+      <div class="grid-3">
+        <div class="card skill-card" data-cat="core">
+          <div class="c-head"><span>01 • DEVELOPMENT</span><span class="badge-sm">Core</span></div>
+          <h3>Programming &amp; Web Stack</h3>
+          <p>Building structured algorithms, clean modular console apps, and responsive websites.</p>
+          <div class="pills"><span class="pill">C++</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Git &amp; GitHub</span></div>
+        </div>
+        <div class="card skill-card" data-cat="hw">
+          <div class="c-head"><span>02 • INFRASTRUCTURE</span><span class="badge-sm">Cisco Certified</span></div>
+          <h3>Networking, Hardware &amp; Logic</h3>
+          <p>PC hardware diagnostics, network fundamentals, and combinational digital logic design.</p>
+          <div class="pills"><span class="pill gold">Computer Hardware</span><span class="pill">Computer Networks</span><span class="pill">Digital Logic</span></div>
+        </div>
+        <div class="card skill-card" data-cat="soft">
+          <div class="c-head"><span>03 • INTERPERSONAL</span><span class="badge-sm">Strengths</span></div>
+          <h3>Analytical &amp; Soft Skills</h3>
+          <p>Problem-solving mindset paired with clear teamwork and adaptability.</p>
+          <div class="pills"><span class="pill">Analytical Thinking</span><span class="pill">Collaboration</span><span class="pill">Adaptability</span><span class="pill">Communication</span></div>
+        </div>
+        <div class="card skill-card" data-cat="soft">
+          <div class="c-head"><span>04 • FUTURE TRACKS</span><span class="badge-sm">Exploring</span></div>
+          <h3>Focus Domains</h3>
+          <p>Emerging and foundational domains I am actively building projects in.</p>
+          <div class="pills"><span class="pill gold">Software Dev</span><span class="pill gold">Enterprise Networking</span><span class="pill">Frontend Web</span><span class="pill">Artificial Intelligence</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <span class="sec-kicker"><i class="fa-solid fa-code-branch"></i> <span data-en="SELECTED WORK" data-ar="أبرز الأعمال">SELECTED WORK</span></span>
+      <h2 class="sec-title" data-en="Featured Projects & Labs" data-ar="المشاريع والتطبيقات العملية">Featured Projects &amp; Labs</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="c-head"><span>PROJECT 01</span><span class="badge-sm">C++</span></div>
+          <h3>Modular C++ Problem-Solving Toolkit</h3>
+          <p>A collection of structured C++ programs implementing algorithms, array manipulation, and clean modular architecture for efficient problem solving.</p>
+          <div class="pills"><span class="pill">C++</span><span class="pill">Algorithms</span><span class="pill">Clean Code</span></div>
+        </div>
+        <div class="card">
+          <div class="c-head"><span>PROJECT 02</span><span class="badge-sm">Digital Logic</span></div>
+          <h3>Combinational Logic &amp; Number Systems Lab</h3>
+          <p>Design and simplification of Boolean expressions, logic gate circuits, and base conversions across binary, octal, and hexadecimal systems.</p>
+          <div class="pills"><span class="pill">Digital Design</span><span class="pill">Boolean Logic</span><span class="pill">Hexadecimal</span></div>
+        </div>
+        <div class="card">
+          <div class="c-head"><span>PRACTICAL LAB 03</span><span class="badge-sm">Cisco NetAcad</span></div>
+          <h3>PC Hardware &amp; Network Diagnostics</h3>
+          <p>Hands-on hardware architecture assembly, preventive maintenance, and network connectivity labs completed at Innovation University.</p>
+          <div class="pills"><span class="pill gold">Cisco Certified</span><span class="pill">Hardware</span><span class="pill">Networking</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Accounts & Contact Cards (Fixed LTR Phone Formatting) -->
+    <section id="accounts">
+      <span class="sec-kicker"><i class="fa-solid fa-link"></i> <span data-en="DIRECT ACCESS" data-ar="روابط مباشرة">DIRECT ACCESS</span></span>
+      <h2 class="sec-title" data-en="Official Accounts & Contact" data-ar="الحسابات الرسمية والتواصل">Official Accounts &amp; Contact</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="c-head"><span><i class="fa-brands fa-github"></i> GITHUB</span></div>
+          <h3>@abdelaziz277</h3>
+          <div class="btn-row">
+            <a href="https://github.com/abdelaziz277" target="_blank" class="s-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
+            <button class="s-btn" onclick="copyTxt('https://github.com/abdelaziz277')"><i class="fa-regular fa-copy"></i> Copy Link</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-head"><span><i class="fa-brands fa-linkedin"></i> LINKEDIN</span></div>
+          <h3>Abdelaziz Mohamed Hussein</h3>
+          <div class="btn-row">
+            <a href="https://www.linkedin.com/in/abdelaziz-mohamed-7a668b454/" target="_blank" class="s-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
+            <button class="s-btn" onclick="copyTxt('https://www.linkedin.com/in/abdelaziz-mohamed-7a668b454/')"><i class="fa-regular fa-copy"></i> Copy Link</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-head"><span><i class="fa-brands fa-whatsapp"></i> WHATSAPP</span></div>
+          <h3><span class="ltr-num">+20 106 943 0671</span></h3>
+          <div class="btn-row">
+            <a href="https://wa.me/201069430671" target="_blank" class="s-btn"><i class="fa-brands fa-whatsapp"></i> Chat</a>
+            <button class="s-btn" onclick="copyTxt('+201069430671')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-head"><span><i class="fa-solid fa-phone"></i> PHONE CALLS</span></div>
+          <h3><span class="ltr-num">0103 721 1448</span></h3>
+          <div class="btn-row">
+            <a href="tel:+201037211448" class="s-btn"><i class="fa-solid fa-phone-volume"></i> Call Now</a>
+            <button class="s-btn" onclick="copyTxt('01037211448')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-head"><span><i class="fa-solid fa-envelope"></i> EMAIL</span></div>
+          <h3 style="font-size:.9rem;word-break:break-all;">abdelazizmohamed12345788@gmail.com</h3>
+          <div class="btn-row">
+            <a href="mailto:abdelazizmohamed12345788@gmail.com" class="s-btn"><i class="fa-solid fa-paper-plane"></i> Email</a>
+            <button class="s-btn" onclick="copyTxt('abdelazizmohamed12345788@gmail.com')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+      <span class="sec-kicker"><i class="fa-solid fa-paper-plane"></i> <span data-en="REACH OUT" data-ar="راسلني مباشرة">REACH OUT</span></span>
+      <h2 class="sec-title" data-en="Send Me a Message" data-ar="أرسل لي رسالة">Send Me a Message</h2>
+      <div class="card" style="max-width:700px;">
+        <form onsubmit="sendMail(event)">
+          <input id="uname" placeholder="Your Name / الاسم" required />
+          <input id="sub" placeholder="Subject / الموضوع" required />
+          <textarea id="msg" rows="3" placeholder="Write your message here... / اكتب رسالتك هنا" required></textarea>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+            <button type="submit" class="btn primary"><i class="fa-solid fa-envelope"></i> Send via Email</button>
+            <button type="button" class="btn" onclick="sendWA()"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+          </div>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <footer>
-    <p>© 2026 Abdelaziz Mohamed Hussein. All Rights Reserved. • <a href="#home">Back to Top ↑</a></p>
-  </footer>
+  <footer>© 2026 Abdelaziz Mohamed Hussein (ID: <span class="ltr-num">26030060</span>) • FCIT — Innovation University</footer>
+
+  <div id="toast">Copied! ✓</div>
+  <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- Full-Screen Certificate Viewer -->
+  <div id="certModal" class="modal" onclick="this.classList.remove('open')">
+    <img src="cisco-cert.jpg" alt="Cisco Certificate Full View">
+  </div>
+
+  <script>
+    let isAr = false;
+
+    // Typewriter Effect
+    const rolesEn = [
+      "FCIT Computer Science Student",
+      "Cisco Certified Hardware & Networking",
+      "C++ & Web Developer",
+      "Future Network & Software Specialist"
+    ];
+    const rolesAr = [
+      "طالب علوم الحاسب وتكنولوجيا المعلومات",
+      "معتمد من أكاديمية سيسكو في الهاردوير",
+      "مطور برمجيات بلغة C++ وتقنيات الويب",
+      "متخصص شبكات وهندسة برمجيات"
+    ];
+    let rIdx = 0, cIdx = 0, deleting = false;
+    function typeLoop() {
+      const list = isAr ? rolesAr : rolesEn;
+      const current = list[rIdx % list.length];
+      const el = document.getElementById("typeText");
+      if (!deleting) {
+        el.textContent = current.slice(0, ++cIdx);
+        if (cIdx === current.length) { deleting = true; setTimeout(typeLoop, 1600); return; }
+      } else {
+        el.textContent = current.slice(0, --cIdx);
+        if (cIdx === 0) { deleting = false; rIdx++; }
+      }
+      setTimeout(typeLoop, deleting ? 35 : 65);
+    }
+    typeLoop();
+
+    // Language Toggle
+    function toggleLang() {
+      isAr = !isAr;
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = isAr ? 'English' : 'عربي';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      });
+      cIdx = 0; deleting = false;
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      const light = document.body.classList.contains('light');
+      document.getElementById('themeBtn').innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    }
+
+    // Filter Skills
+    function filterSkills(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.skill-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // Copy with Toast
+    function copyTxt(val) {
+      navigator.clipboard.writeText(val);
+      const t = document.getElementById('toast');
+      t.textContent = isAr ? 'تم النسخ بنجاح! ✓' : 'Copied to clipboard! ✓';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // Lightbox Modal
+    function openModal() {
+      document.getElementById('certModal').classList.add('open');
+    }
+
+    // Contact Handlers
+    function sendMail(e) {
+      e.preventDefault();
+      location.href = `mailto:abdelazizmohamed12345788@gmail.com?subject=${encodeURIComponent(sub.value + ' - ' + uname.value)}&body=${encodeURIComponent(msg.value)}`;
+    }
+    function sendWA() {
+      window.open(`https://wa.me/201069430671?text=${encodeURIComponent('Hi Abdelaziz, I am ' + (uname.value || '') + ': ' + (msg.value || ''))}`, '_blank');
+    }
+
+    // Scroll Progress & Active Nav Spy
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('scrollBar').style.width = pct + '%';
+      document.getElementById('topBtn').style.display = h.scrollTop > 350 ? 'flex' : 'none';
+
+      document.querySelectorAll('section[id]').forEach(sec => {
+        const top = sec.offsetTop - 130;
+        const height = sec.offsetHeight;
+        const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+        if (link) {
+          if (window.scrollY >= top && window.scrollY < top + height) link.classList.add('active');
+          else link.classList.remove('active');
+        }
+      });
+    });
+
+    // Interactive Network Node Background
+    const canvas = document.getElementById('netCanvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [], mouse = { x: null, y: null };
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 22000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45
+      }));
+    }
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    resizeCanvas();
+
+    function drawNet() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const light = document.body.classList.contains('light');
+      const dotColor = light ? 'rgba(8, 145, 178, 0.38)' : 'rgba(34, 211, 238, 0.42)';
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < 130) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = light ? `rgba(8, 145, 178, ${0.14 * (1 - d / 130)})` : `rgba(34, 211, 238, ${0.16 * (1 - d / 130)})`;
+            ctx.stroke();
+          }
+        }
+        if (mouse.x !== null) {
+          const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+          if (md < 150) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(245, 158, 11, ${0.22 * (1 - md / 150)})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNet);
+    }
+    drawNet();
+  </script>
 </body>
 </html>
